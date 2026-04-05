@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #ffb347, #ff6a88, #1a0f0a);
+}
+
+/* TEXT */
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 40px;
+  color: #fff;
+  text-shadow: 0 3px 0 #ff8c42, 0 6px 10px rgba(0,0,0,0.4);
+  animation: wiggle 2s infinite;
+}
+
+/* CAKE */
+.cake {
+  width: 320px;
+  height: 180px;
+  background: linear-gradient(to bottom, #ff9a3c, #cc6b1d);
+  border-radius: 20px;
+  position: relative;
+  box-shadow: inset 0 -15px 30px rgba(0,0,0,0.3),
+              0 25px 40px rgba(0,0,0,0.6);
+  animation: floatCake 3s ease-in-out infinite;
+}
+
+/* ICING */
+.icing {
+  position: absolute;
+  top: -30px;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(to bottom, #fff, #ffd1dc);
+  border-radius: 30px;
+}
+
+/* CANDLE */
+.candle {
+  width: 16px;
+  height: 70px;
+  background: repeating-linear-gradient(
+    45deg,
+    white,
+    white 6px,
+    pink 6px,
+    pink 12px
+  );
+  position: absolute;
+  top: -80px;
+  left: 150px;
+  border-radius: 5px;
+}
+
+/* FLAME */
+.flame {
+  width: 25px;
+  height: 35px;
+  background: radial-gradient(circle, #fff700, #ff8c00, red);
+  border-radius: 50%;
+  position: absolute;
+  top: -35px;
+  left: -5px;
+  cursor: pointer;
+  animation: flicker 0.15s infinite alternate;
+  box-shadow: 0 0 30px orange;
+}
+
+/* 🌺 HIBISCUS (INLINE SVG WRAPPER) */
+.hibiscus {
+  position: absolute;
+  width: 80px;
+  animation: float 12s linear infinite;
+  opacity: 0.9;
+}
+
+/* MESSAGE */
+#msg {
+  margin-top: 20px;
+  font-family: 'Pacifico', cursive;
+  font-size: 20px;
+  color: white;
+}
+
+/* ANIMATIONS */
+@keyframes flicker {
+  from { transform: scale(1) rotate(-2deg); }
+  to { transform: scale(1.2) rotate(2deg); }
+}
+
+@keyframes float {
+  from { transform: translateY(100vh) rotate(0deg); }
+  to { transform: translateY(-10vh) rotate(360deg); }
+}
+
+@keyframes floatCake {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes wiggle {
+  0%,100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Birthday Baby Girl 💖</h1>
+
+<!-- 🌺 HIBISCUS SVG FLOWERS -->
+<div class="hibiscus" style="left:10%">
+<svg viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="20" fill="#ff4d6d"/>
+  <circle cx="30" cy="30" r="20" fill="#ff6f91"/>
+  <circle cx="70" cy="30" r="20" fill="#ff6f91"/>
+  <circle cx="30" cy="70" r="20" fill="#ff6f91"/>
+  <circle cx="70" cy="70" r="20" fill="#ff6f91"/>
+</svg>
+</div>
+
+<div class="hibiscus" style="left:60%">
+<svg viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="20" fill="#ff4d6d"/>
+  <circle cx="30" cy="30" r="20" fill="#ff6f91"/>
+  <circle cx="70" cy="30" r="20" fill="#ff6f91"/>
+  <circle cx="30" cy="70" r="20" fill="#ff6f91"/>
+  <circle cx="70" cy="70" r="20" fill="#ff6f91"/>
+</svg>
+</div>
+
+<div class="hibiscus" style="left:80%">
+<svg viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="20" fill="#ff4d6d"/>
+  <circle cx="30" cy="30" r="20" fill="#ff6f91"/>
+  <circle cx="70" cy="30" r="20" fill="#ff6f91"/>
+  <circle cx="30" cy="70" r="20" fill="#ff6f91"/>
+  <circle cx="70" cy="70" r="20" fill="#ff6f91"/>
+</svg>
+</div>
+
+<!-- CAKE -->
+<div class="cake">
+  <div class="icing"></div>
+  <div class="candle">
+    <div class="flame" onclick="blow()"></div>
+  </div>
+</div>
+
+<p id="msg">Tap the flame 🎂</p>
+
+<script>
+function blow() {
+  const flame = document.querySelector(".flame");
+  flame.style.opacity = "0";
+  document.getElementById("msg").innerText = "Wish made ✨💖";
+}
+</script>
+
+</body>
+</html>
